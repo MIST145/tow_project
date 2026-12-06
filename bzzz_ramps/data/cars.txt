@@ -1,0 +1,12 @@
+props have been used with these vehicles but may be good with multiple models
+
+
+
+
+bzzz_ramps_a - bison
+bzzz_ramps_b - quardian
+bzzz_ramps_c - flatbed
+bzzz_ramps_d - flatbed
+bzzz_ramps_e - rebel
+bzzz_ramps_f - flatbed
+bzzz_ramps_f - trflat
