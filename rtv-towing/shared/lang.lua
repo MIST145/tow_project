@@ -1,0 +1,96 @@
+Lang = Lang or {}
+
+Lang.nl = {
+    no_access = 'You do not have access here.',
+    no_vehicle = 'No suitable vehicle found.',
+    no_target_vehicle = 'No target vehicle found nearby.',
+    no_truck = 'No suitable tow truck found.',
+    too_far = 'You are too far away.',
+
+    already_attached = 'This vehicle is already secured on a flatbed.',
+    attached = 'Vehicle secured on flatbed.',
+    detached = 'Vehicle detached from flatbed.',
+
+    tow_source_set = 'Tow vehicle selected. Now choose the vehicle you want to tow.',
+    tow_started = 'Tow cable attached.',
+    tow_stopped = 'Tow cable removed.',
+    tow_item_start = 'Aim at the hook point of the tow vehicle.',
+    tow_item_target = 'Now aim at the hook point of the vehicle you want to tow.',
+    tow_item_active = 'Tow cable active.',
+    tow_item_cancelled = 'Tow cable action cancelled.',
+    tow_wrong_vehicle = 'You must choose a different vehicle to tow.',
+
+    winch_source_set = 'Winch vehicle selected.',
+    winch_started = 'Winch attached.',
+    winch_stopped = 'Winch removed.',
+    winch_pull = 'Winch is pulling.',
+    winch_release = 'Winch is releasing cable.',
+    winch_pick_vehicle = 'First choose the point on the vehicle where the cable should be attached.',
+    winch_pick_anchor = 'Now choose the anchor point for the cable.',
+    winch_point_saved = 'Point saved.',
+    winch_cancelled = 'Winch point cancelled.',
+    winch_select_help = 'Aim at the desired spot. Click left to confirm, Backspace to cancel.',
+    winch_item_start = 'Aim at the hook point of the vehicle.',
+    winch_item_anchor = 'Now aim at the anchor point for the winch.',
+    winch_item_active = 'Winch active.',
+
+    repo_not_tow = 'Only tow job employees can do repo missions.',
+    repo_started = 'Repo mission started. Pick up the vehicle.',
+    repo_active = 'You already have an active repo mission.',
+    repo_none = 'You have no active repo mission.',
+    repo_cancelled = 'Repo mission cancelled.',
+    repo_deliver = 'Deliver the vehicle here.',
+    repo_need_vehicle = 'The correct repo vehicle must be present.',
+    repo_finished = 'Repo mission completed.',
+    repo_cooldown = 'Wait a moment before starting a new repo mission.',
+    repo_pickup_near = 'Repo vehicle found. Drop-off point is set.',
+    repo_note_received = 'Repo note received. Vehicle: %s | License plate: %s',
+    repo_search_started = '3 possible repo locations have been added to your GPS. Choose where you want to start.',
+    repo_vehicle_secured = 'Correct vehicle secured. Drop-off location is now available.',
+    repo_dropoff_ready = 'Drop-off person has arrived at the drop-off location.',
+    repo_new_started = 'New repo mission accepted.',
+    repo_note_missing_space = 'You have no space for the repo note.',
+    repo_unload_first = 'First remove the repo vehicle from the flatbed and place it at the drop-off spot.',
+    repo_vehicle_not_at_dropoff = 'First place the repo vehicle at the drop-off spot.',
+    repo_finished_choice = 'Repo completed. Do you want to accept a new mission?',
+    repo_stop = 'You have stopped repo missions.',
+    repo_start_new = 'Accept new repo mission',
+    repo_stop_work = 'Stop work',
+    repo_return_truck = 'Return repo truck',
+    repo_return_truck_desc = 'Return your used repo truck to the starting location.',
+    repo_truck_returned = 'Repo truck returned.',
+    repo_no_return_truck = 'There is no repo truck to return.',
+    repo_return_after_stop = 'You can return the repo truck at the starting location.',
+
+    inventory_full = 'Your inventory is full.',
+
+    remote_no_item = 'You do not have a tow remote in your possession.',
+    remote_menu = 'Tow Remote',
+
+    ramp_placed = 'Ramp placed.',
+    ramp_removed = 'Ramp removed.',
+    ramp_no_truck = 'No suitable tow truck found nearby.',
+    ramp_already = 'There is already a ramp behind this truck.',
+
+    menu_bed = 'Flatbed',
+    menu_tow = 'Tow Cable',
+    menu_winch = 'Winch',
+    menu_repo = 'Repo',
+
+    crafting_menu = 'Crafting',
+    crafting_open = 'Open crafting',
+    crafting_no_access = 'You do not have access to this crafting bench.',
+    crafting_no_recipes = 'No recipes available.',
+    crafting_missing_items = 'You are missing required materials.',
+    crafting_success = 'You have crafted %sx %s.',
+    crafting_cancelled = 'Crafting cancelled.',
+    crafting_failed = 'Crafting failed.',
+    crafting_too_far = 'You are too far from the crafting bench.',
+    crafting_not_on_duty = 'You must be on duty to craft this.',
+    crafting_grade_low = 'Your rank is too low to craft this.',
+}
+
+function _L(key)
+    local locale = Config.Locale or 'nl'
+    return (Lang[locale] and Lang[locale][key]) or key
+end

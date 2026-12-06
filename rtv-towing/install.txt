@@ -1,0 +1,47 @@
+RTV Towing install (ESX Legacy)
+===============================
+
+Dependências:
+   es_extended (ESX Legacy), ox_lib, ox_target, ox_inventory, oxmysql
+   + um sistema de chaves de veículos (ver passo 4)
+
+1. Coloca esta pasta nos teus resources como:
+   rtv-towing
+
+2. Adiciona ao server.cfg (depois de es_extended, ox_lib, ox_inventory, ox_target):
+   ensure rtv-towing
+
+3. Adiciona os items ao ox_inventory:
+   rtv_towrope
+   rtv_winch
+   rtv_tow_remote
+   rtv_repo_note
+
+4. Sistema de chaves:
+   Em shared/config.lua define Config.VehicleKeys.provider como:
+   - 'qs-vehiclekeys'   (predefinido)
+   - 'wasabi_carlock'
+   - 'custom'           (define T.CustomGiveKeys em server/main.lua)
+   Confirma que a assinatura do export corresponde à versão do teu sistema de chaves.
+
+5. Verifica em shared/config.lua:
+   - nomes dos jobs (têm de existir na tabela 'jobs' do ESX)
+   - modelos de camiões
+   - localizações de repo (start/dropoff/pickup)
+   - opções de crafting
+
+6. Dienst (duty):
+   O script lê a statebag 'onduty' do jogador (Player(src).state.onduty).
+   Se usas um script de dienst, faz com que defina esta statebag.
+   Sem essa statebag, o jogador é considerado em serviço.
+
+7. Dinheiro:
+   O pagamento de repo usa as contas ESX 'money' e 'bank'.
+
+8. Base de dados:
+   O recurso cria automaticamente as tabelas rtv_towing_progression e
+   rtv_towing_player_meta. A chave de identidade é xPlayer.identifier (ESX).
+
+9. Reinicia:
+   restart ox_inventory
+   restart rtv-towing

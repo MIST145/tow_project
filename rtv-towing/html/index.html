@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RTV Towing UI</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="app">
+        <section id="actionBar" class="action-bar hidden">
+            <div class="action-glow"></div>
+            <div class="action-header">
+                <div class="brand-pill"><span class="brand-dot"></span><span>ST</span></div>
+                <div class="title-wrap"><h1 id="actionTitle">RTV Towing</h1><p id="actionSubtitle">Active operation</p></div>
+            </div>
+            <div id="actionKeys" class="action-keys"></div>
+        </section>
+
+        <section id="repoNote" class="repo-note hidden">
+            <div class="repo-top">
+                <div><span class="repo-kicker">SANDY DISPATCH</span><h2 id="repoTitle">Repo Note</h2></div>
+                <div class="repo-badge">ACTIVE</div>
+            </div>
+            <div class="repo-grid">
+                <div class="repo-field"><span>Vehicle</span><strong id="repoVehicle">Unknown</strong></div>
+                <div class="repo-field"><span>License Plate</span><strong id="repoPlate">Unknown</strong></div>
+            </div>
+            <div id="repoHintBox" class="repo-hint hidden"><span id="repoHintLabel">Vehicle hint</span><strong id="repoHint">Unknown</strong></div>
+        </section>
+
+        <section id="rtvMenu" class="rtv-menu hidden">
+            <div class="menu-panel">
+                <div class="menu-header">
+                    <div><span class="menu-kicker">SANDY SYSTEM</span><h2 id="menuTitle">RTV Menu</h2><p id="menuSubtitle"></p></div>
+                    <button id="menuClose" class="menu-close">×</button>
+                </div>
+                <div id="menuOptions" class="menu-options"></div>
+            </div>
+        </section>
+
+        <section id="rtvConfirm" class="rtv-confirm hidden">
+            <div class="confirm-panel">
+                <span class="menu-kicker">SANDY CONFIRM</span>
+                <h2 id="confirmTitle">Confirm</h2>
+                <p id="confirmMessage"></p>
+                <div class="confirm-actions">
+                    <button id="confirmCancel" class="rtv-button secondary">Cancel</button>
+                    <button id="confirmAccept" class="rtv-button primary">Confirm</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="rtvProgress" class="rtv-progress hidden">
+            <div class="progress-panel">
+                <div class="progress-header">
+                    <span class="brand-pill"><span class="brand-dot"></span><span>ST</span></span>
+                    <div><h2 id="progressTitle">RTV Towing</h2><p id="progressLabel">In progress...</p></div>
+                </div>
+                <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+                <p id="progressHint" class="progress-hint">Backspace to cancel</p>
+            </div>
+        </section>
+
+
+        <section id="repoDashboard" class="repo-dashboard hidden">
+            <div class="rtv-dash-shell paper-route-shell">
+                <aside class="rtv-sidebar">
+                    <div class="rtv-logo-card">
+                        <img src="../afbeeldingen/rtv_towing_logo.svg" alt="RTV Towing" class="rtv-logo" />
+                        <div class="rtv-logo-text">
+                            <span>Los Santos</span>
+                            <strong>RTV Towing</strong>
+                            <p>Professional Recovery Services</p>
+                        </div>
+                    </div>
+
+                    <nav class="rtv-nav repo-dash-tabs">
+                        <button class="repo-tab active" data-tab="contract"><span>▤</span><strong>Contract</strong></button>
+                        <button class="repo-tab" data-tab="skills"><span>⌁</span><strong>Skilltree</strong></button>
+                        <button class="repo-tab" data-tab="stats"><span>▥</span><strong>Statistics</strong></button>
+                        <button class="repo-tab" data-tab="leaderboard"><span>♛</span><strong>Leaderboard</strong></button>
+                    </nav>
+
+                    <div class="rtv-side-card rtv-side-location">
+                        <span class="repo-dash-label">Solo Recovery Network</span>
+                        <strong>RTV Towing</strong>
+                        <p>Route 68 • Blaine County</p>
+                    </div>
+
+                    <div class="rtv-side-card rtv-side-rep">
+                        <span class="repo-dash-label">Reputation</span>
+                        <strong id="rtvSideRank">Recovery Operator</strong>
+                        <p>Repo career active</p>
+                    </div>
+                </aside>
+
+                <main class="rtv-main">
+                    <header class="rtv-topbar">
+                        <div>
+                            <span class="menu-kicker">RTV TOWING DISPATCH</span>
+                            <h2>Available repo contracts</h2>
+                            <p id="repoDashSubtitle">Welcome back. Choose your contract, manage your skills and follow the competition.</p>
+                        </div>
+                        <div class="rtv-top-stats">
+                            <div class="rtv-chip"><span>Level</span><strong id="repoDashLevel">1</strong></div>
+                            <div class="rtv-chip"><span>Skill Points</span><strong id="repoDashSkillPoints">0</strong></div>
+                            <button id="repoDashClose" class="menu-close rtv-close">×</button>
+                        </div>
+                    </header>
+
+                    <section class="repo-dash-grid rtv-overview-grid">
+                        <div class="repo-dash-card repo-dash-level rtv-rank-card">
+                            <div class="rtv-rank-emblem">⚓</div>
+                            <div>
+                                <span class="repo-dash-label">Current rank</span>
+                                <strong id="rtvRankTitle">Rank <span id="rtvRankLevelMirror">1</span></strong>
+                                <p>Seniority within RTV Towing</p>
+                            </div>
+                            <div class="repo-xp-track"><div id="repoDashXpFill" class="repo-xp-fill"></div></div>
+                            <p id="repoDashXpText">0 / 0 XP to next level</p>
+                        </div>
+
+                        <div class="repo-dash-card rtv-metric-card">
+                            <span class="repo-dash-label">Weekly score</span>
+                            <strong id="repoDashWeeklyRepos">0</strong>
+                            <p id="repoDashWeeklyXp">0 XP this week</p>
+                        </div>
+
+                        <div class="repo-dash-card rtv-metric-card">
+                            <span class="repo-dash-label">Active contract</span>
+                            <strong id="repoDashActiveStatus">None</strong>
+                            <p id="repoDashActiveInfo">No active repo.</p>
+                        </div>
+                    </section>
+
+                    <div id="repoDashContract" class="repo-tab-panel active rtv-panel rtv-contract-panel">
+                        <div class="rtv-section-title">
+                            <span>01</span>
+                            <div><h3>Contract board</h3><p>Choose your next contract or manage your active repo.</p></div>
+                        </div>
+
+                        <div class="repo-contract-grid">
+                            <div class="repo-contract-card rtv-contract-status">
+                                <span class="repo-dash-label">Contract status</span>
+                                <strong id="repoContractStatus">No active contract</strong>
+                                <p id="repoContractInfo">Start a repo contract from this dashboard.</p>
+                                <div id="repoContractBadges" class="repo-contract-badges"></div>
+                            </div>
+
+                            <div class="repo-contract-card rtv-contract-actions">
+                                <span class="repo-dash-label">Actions</span>
+                                <div class="repo-action-grid">
+                                    <button id="repoActionStart" class="repo-action-button primary">Start repo</button>
+                                    <button id="repoActionCancel" class="repo-action-button danger">Cancel active repo</button>
+                                    <button id="repoActionReturn" class="repo-action-button muted">Return truck</button>
+                                    <button id="repoActionRefresh" class="repo-action-button ghost">Refresh dashboard</button>
+                                </div>
+                                <p id="repoActionHint">You target the NPC and manage everything from this screen.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="repoDashSkills" class="repo-tab-panel rtv-panel rtv-skill-panel">
+                        <div class="rtv-section-title skill-tree-title">
+                            <span>02</span>
+                            <div><h3>Skilltree</h3><p>Scroll or navigate through the tree. Click on a node for details and unlocks.</p></div>
+                            <div class="skill-tree-legend">
+                                <span><i class="legend-dot unlocked"></i>Unlocked</span>
+                                <span><i class="legend-dot available"></i>Available</span>
+                                <span><i class="legend-dot locked"></i>Locked</span>
+                            </div>
+                        </div>
+
+                        <div class="repo-skill-layout">
+                            <div id="repoSkillTreeViewport" class="repo-skill-viewport">
+                                <div id="repoSkillTreeCanvas" class="repo-skill-canvas">
+                                    <svg id="repoSkillTreeSvg" class="repo-skill-lines" viewBox="0 0 1120 720" preserveAspectRatio="none"></svg>
+                                    <div id="repoSkillTree" class="repo-skill-tree"></div>
+                                </div>
+                            </div>
+
+                            <aside id="repoSkillDetails" class="repo-skill-details">
+                                <span class="repo-dash-label">Skill details</span>
+                                <strong>Choose a node</strong>
+                                <p>Click on a skill in the tree to see what it does and if you can unlock it.</p>
+                            </aside>
+                        </div>
+                    </div>
+
+                    <div id="repoDashStats" class="repo-tab-panel rtv-panel rtv-stats-panel">
+                        <div class="rtv-section-title">
+                            <span>03</span>
+                            <div><h3>Statistics</h3><p>Your results within RTV Towing.</p></div>
+                        </div>
+                        <div class="repo-stat-grid">
+                            <div><span>Successful</span><strong id="repoStatSuccess">0</strong></div>
+                            <div><span>Cancelled</span><strong id="repoStatCancelled">0</strong></div>
+                            <div><span>Total money</span><strong id="repoStatMoney">€0</strong></div>
+                            <div><span>Total parts</span><strong id="repoStatMaterials">0</strong></div>
+                        </div>
+                    </div>
+
+                    <div id="repoDashLeaderboard" class="repo-tab-panel rtv-panel rtv-leaderboard-panel">
+                        <div class="rtv-section-title">
+                            <span>04</span>
+                            <div><h3>Leaderboard</h3><p>Internal competition between RTV Towing employees. No extra rewards, but bragging rights.</p></div>
+                        </div>
+
+                        <div class="leaderboard-mode-tabs">
+                            <button class="leaderboard-mode active" data-board="weekly">This week</button>
+                            <button class="leaderboard-mode" data-board="allTime">All-time repos</button>
+                            <button class="leaderboard-mode" data-board="materials">Most parts</button>
+                        </div>
+
+                        <div id="repoLeaderboardList" class="repo-leaderboard-list"></div>
+                    </div>
+
+                    <footer class="rtv-footer">
+                        <strong>RTV TOWING</strong>
+                        <span>We tow away what others leave behind.</span>
+                    </footer>
+                </main>
+            </div>
+        </section>
+
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
