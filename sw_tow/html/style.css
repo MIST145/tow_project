@@ -1,0 +1,204 @@
+/* Shiftworks Tow: shift panel. Tokens from the Shiftworks design system (dark values: in-game UI is
+   always dark). Layouts: card (themes shiftworks and ox), mission, compact. Sizes are in --u, one
+   design pixel at 1080p, so the panel keeps its proportions on any screen. config.ui.accent,
+   colors, opacity, font and scale are applied by app.js. */
+
+/* Inter (SIL OFL, html/fonts/OFL-Inter.txt): one family for everything, Latin and Cyrillic. */
+@font-face { font-family: "Inter"; font-weight: 400; font-display: block; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-weight: 400; font-display: block; src: url("fonts/inter-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-weight: 400; font-display: block; src: url("fonts/inter-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: block; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: block; src: url("fonts/inter-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: block; src: url("fonts/inter-cyrillic-600-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: block; src: url("fonts/inter-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: block; src: url("fonts/inter-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: block; src: url("fonts/inter-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+
+/* Tokens ---------------------------------------------------------------------------------------- */
+:root {
+  --scale: 1;
+  --u: calc(100vh / 1080 * var(--scale));
+  --top: 26vh;
+  --opacity: 1;                      /* config.ui.opacity; mission and compact scale their own backgrounds by it */
+  --surface-rgb: 16, 23, 28;
+  --surface-top: #1a242c;            /* card gradient, top */
+  --surface-bottom: #10171c;         /* card gradient, bottom */
+  --sunken: rgba(0, 0, 0, .22);
+  --ink: #f2f4f5;
+  --ink-muted: #a9b5bd;
+  --ink-dim: #6c7a84;
+  --line: rgba(255, 255, 255, .07);
+  --accent: #ff7a2e;                 /* shift-orange; app.js sets it */
+  --accent-rgb: 255, 122, 46;
+  --on-accent: #141c22;
+  --accent-text: #ff9b5e;
+  --success: #4cc47e;
+  --danger: #ff6b5e;
+  --plate-bg: #f4f1e6;
+  --plate-ink: #1d3c8f;
+  --glow: 1;
+  --font-ui: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-ui);
+  --title-font: var(--font-display);
+  --title-weight: 700;
+  --radius: calc(6 * var(--u));
+}
+
+/* ox: the colours and type of ox_lib menus (Mantine dark), no glow. */
+[data-theme="ox"] {
+  --surface-top: #25262b;
+  --surface-bottom: #1a1b1e;
+  --surface-rgb: 26, 27, 30;
+  --ink: #c1c2c5;
+  --ink-muted: #909296;
+  --ink-dim: #5c5f66;
+  --line: #2c2e33;
+  --glow: 0;
+  --font-ui: Roboto, "Segoe UI", system-ui, sans-serif;
+  --title-font: var(--font-ui);
+  --title-weight: 600;
+  --radius: calc(4 * var(--u));
+}
+
+/* Shared ---------------------------------------------------------------------------------------- */
+html, body { margin: 0; background: transparent; overflow: hidden; }
+*, *::before, *::after { box-sizing: border-box; }
+
+.sw { position: fixed; top: var(--top); right: calc(32 * var(--u)); color: var(--ink); font: 400 calc(15 * var(--u))/1.35 var(--font-ui);
+      transition: opacity 160ms ease-out, transform 160ms ease-out; }
+.sw[hidden] { display: block; opacity: 0; transform: translateX(calc(16 * var(--u))); pointer-events: none; }
+.sw.is-left { right: auto; left: calc(32 * var(--u)); }
+.sw.is-left[hidden] { transform: translateX(calc(-16 * var(--u))); }
+
+/* State switches: app.js sets is-idle / is-job, has-timer, has-cargo, has-truck, has-open, is-late, step-1..3. */
+.sw:not(.is-job) .if-job, .sw:not(.is-idle) .if-idle, .sw:not(.has-timer) .if-timer,
+.sw:not(.has-cargo) .if-cargo, .sw.has-cargo .if-empty, .sw:not(.has-open) .if-open,
+.sw:not(.has-truck) .if-truck, .sw.has-truck .if-notruck { display: none !important; }
+.sw.is-return .steps { display: none !important; }
+
+.ic { width: calc(18 * var(--u)); height: calc(18 * var(--u)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.lbl { font: 600 calc(13 * var(--u))/1.3 var(--font-ui); color: var(--ink-muted); }
+/* Timers tick every second: tabular figures keep them from jumping. Other numbers use normal figures. */
+.num { font-family: var(--font-ui); font-weight: 600; font-variant-numeric: tabular-nums; }
+.big { font: 700 calc(40 * var(--u))/1 var(--font-display); letter-spacing: -.02em; }
+.dot { width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; background: var(--success); flex: none; }
+.plate { display: inline-block; font: 600 calc(15 * var(--u))/1.25 var(--font-ui); color: var(--plate-ink); background: var(--plate-bg);
+         padding: calc(2 * var(--u)) calc(8 * var(--u)); border-radius: calc(2 * var(--u)); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25); }
+.key { display: inline-flex; align-items: center; justify-content: center; min-width: calc(28 * var(--u)); height: calc(26 * var(--u)); padding: 0 calc(6 * var(--u));
+       font: 600 calc(14 * var(--u))/1 var(--font-ui); color: var(--on-accent); background: var(--accent); border-radius: calc(3 * var(--u)); vertical-align: middle; }
+.status { font: 600 calc(13 * var(--u))/1.3 var(--font-ui); }
+.status.is-moving { color: var(--accent-text); }
+.status.is-held { color: var(--success); }
+.muted { color: var(--ink-muted); }
+/* Company truck plate: quieter than the cargo plate, which is the one that matters on a job. */
+.tag { font: 600 calc(13 * var(--u))/1.3 var(--font-ui); color: var(--ink-muted); padding: calc(1 * var(--u)) calc(7 * var(--u));
+       border-radius: calc(2 * var(--u)); box-shadow: inset 0 0 0 1px var(--line), inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.late { color: var(--danger) !important; }
+.payout { font: 600 calc(14 * var(--u)) var(--font-ui); color: var(--success); opacity: 0; transform: translateY(calc(4 * var(--u)));
+          transition: opacity 180ms ease-out, transform 180ms ease-out; }
+.payout.is-on { opacity: 1; transform: translateY(0); }
+
+/* Countdown ring */
+.ring { position: relative; width: calc(104 * var(--u)); height: calc(104 * var(--u)); flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .track { stroke: rgba(255, 255, 255, .12); fill: none; }
+.ring .arc { stroke: var(--accent); fill: none; stroke-linecap: round; transition: stroke-dasharray 1000ms linear; }
+.sw.is-late .ring .arc { stroke: var(--danger); }
+.ring__text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(2 * var(--u)); }
+.ring__text .num { font-size: calc(22 * var(--u)); line-height: 1; }
+.ring__text .lbl { font-size: calc(12 * var(--u)); font-weight: 400; }
+
+/* Steps: pickup, load, deliver */
+.steps { display: flex; align-items: center; gap: calc(8 * var(--u)); }
+.step { display: flex; align-items: center; gap: calc(8 * var(--u)); font: 600 calc(13 * var(--u)) var(--font-ui); color: var(--ink-dim); white-space: nowrap; }
+.step i { width: calc(26 * var(--u)); height: calc(26 * var(--u)); border-radius: 50%; display: grid; place-items: center; border: calc(2 * var(--u)) solid rgba(255, 255, 255, .2); }
+.step i .ic { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
+.step i .ic-done { display: none; }
+.steps hr { flex: 1; min-width: calc(12 * var(--u)); border: 0; height: calc(2 * var(--u)); background: rgba(255, 255, 255, .15); margin: 0; }
+.step-2 .s1, .step-3 .s1, .step-3 .s2 { color: var(--ink-muted); }
+.step-2 .s1 i, .step-3 .s1 i, .step-3 .s2 i { background: var(--success); border-color: var(--success); color: #0b1a12; }
+.step-2 .s1 .ic-todo, .step-3 .s1 .ic-todo, .step-3 .s2 .ic-todo { display: none; }
+.step-2 .s1 .ic-done, .step-3 .s1 .ic-done, .step-3 .s2 .ic-done { display: block; }
+.step-2 .h1, .step-3 .h1, .step-3 .h2 { background: var(--success); }
+.step-1 .s1, .step-2 .s2, .step-3 .s3 { color: var(--ink); }
+.step-1 .s1 i, .step-2 .s2 i, .step-3 .s3 i { border-color: var(--accent); background: rgba(var(--accent-rgb), .2); color: var(--accent); }
+
+/* Layout: card (themes shiftworks and ox) ------------------------------------------------------- */
+.card { position: relative; width: calc(400 * var(--u)); border-radius: var(--radius); overflow: hidden;
+        background: radial-gradient(120% 70% at 100% 0%, rgba(var(--accent-rgb), calc(.22 * var(--glow))), rgba(var(--accent-rgb), 0) 60%),
+                    linear-gradient(180deg, var(--surface-top), var(--surface-bottom));
+        border: 1px solid var(--line); box-shadow: 0 calc(24 * var(--u)) calc(60 * var(--u)) rgba(0, 0, 0, .55); opacity: var(--opacity); }
+.card__head { display: flex; align-items: center; gap: calc(14 * var(--u)); padding: calc(20 * var(--u)) calc(22 * var(--u)) calc(6 * var(--u)); }
+/* Only with config.ui.logo: the server's logo next to the title. No icon otherwise. */
+.card__logo { width: calc(40 * var(--u)); height: calc(40 * var(--u)); flex: none; }
+.card__logo img { width: 100%; height: 100%; object-fit: contain; }
+.card__titles { min-width: 0; }
+/* Up to two lines: "Fahrzeug laden" or "Погрузите машину" must not be cut off. */
+.card__title { font: var(--title-weight) calc(28 * var(--u))/1.15 var(--title-font); letter-spacing: -.01em; margin-top: calc(2 * var(--u));
+               display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+[data-theme="ox"] .card__title { font-size: calc(22 * var(--u)); line-height: 1.2; }
+.card__clock { margin-left: auto; align-self: flex-start; display: flex; align-items: center; gap: calc(6 * var(--u)); font-size: calc(14 * var(--u)); color: var(--ink-muted); }
+.card__hero { display: flex; align-items: center; gap: calc(20 * var(--u)); padding: calc(16 * var(--u)) calc(22 * var(--u)) calc(18 * var(--u)); }
+.card__dest { min-width: 0; }
+.card__dest .lbl { color: var(--accent-text); }
+.card__where { font: 600 calc(19 * var(--u))/1.25 var(--font-ui); margin: calc(2 * var(--u)) 0 calc(8 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card__idle { padding: calc(10 * var(--u)) calc(22 * var(--u)) calc(20 * var(--u)); }
+.card__idle .lbl { color: var(--accent-text); }
+.card__hint { font: 600 calc(18 * var(--u))/1.4 var(--font-ui); margin-top: calc(4 * var(--u)); }
+.card .steps { padding: 0 calc(22 * var(--u)) calc(18 * var(--u)); }
+.card__truck { display: flex; align-items: center; gap: calc(10 * var(--u)); padding: calc(12 * var(--u)) calc(22 * var(--u)); border-top: 1px solid var(--line); color: var(--ink-muted); }
+.card__truck-name { font: 600 calc(16 * var(--u))/1.3 var(--font-ui); color: var(--ink); }
+.card__truck .tag { margin-left: auto; }
+.card__foot { display: grid; grid-template-columns: 1.25fr 1fr .7fr; border-top: 1px solid var(--line); background: var(--sunken); }
+.card__foot > div { position: relative; padding: calc(12 * var(--u)) calc(18 * var(--u)) calc(14 * var(--u)); display: flex; flex-direction: column; gap: calc(4 * var(--u)); min-width: 0; }
+.card__foot > div + div { border-left: 1px solid var(--line); }
+.card__foot .val { font: 600 calc(20 * var(--u))/1.2 var(--font-ui); white-space: nowrap; }
+.card__foot .cargo { display: flex; align-items: center; gap: calc(8 * var(--u)); }
+.card__foot .payout { position: absolute; right: calc(12 * var(--u)); top: calc(12 * var(--u)); }
+
+/* Layout: mission, no box, like the game's own objective text ----------------------------------- */
+.mission { position: relative; width: calc(540 * var(--u)); margin-right: calc(-32 * var(--u)); padding: calc(26 * var(--u)) calc(40 * var(--u)) calc(28 * var(--u)) calc(110 * var(--u)); text-align: right;
+           background: linear-gradient(270deg, rgba(6, 9, 11, calc(.9 * var(--opacity))) 0%, rgba(6, 9, 11, calc(.72 * var(--opacity))) 55%, rgba(6, 9, 11, 0) 100%); }
+.mission::after { content: ""; position: absolute; right: 0; top: calc(26 * var(--u)); bottom: calc(28 * var(--u)); width: calc(5 * var(--u)); background: var(--accent); }
+.sw.is-left .mission { margin: 0 0 0 calc(-32 * var(--u)); text-align: left; padding: calc(26 * var(--u)) calc(110 * var(--u)) calc(28 * var(--u)) calc(40 * var(--u));
+                       background: linear-gradient(90deg, rgba(6, 9, 11, calc(.9 * var(--opacity))) 0%, rgba(6, 9, 11, calc(.72 * var(--opacity))) 55%, rgba(6, 9, 11, 0) 100%); }
+.sw.is-left .mission::after { right: auto; left: 0; }
+.mission__top { display: flex; justify-content: flex-end; align-items: center; gap: calc(12 * var(--u)); }
+.mission__top .num { font-size: calc(14 * var(--u)); }
+.mission__kind { margin-top: calc(18 * var(--u)); color: var(--accent-text); font-size: calc(15 * var(--u)); }
+.mission__title { margin-top: calc(4 * var(--u)); font: 700 calc(46 * var(--u))/1.05 var(--font-display); letter-spacing: -.02em; text-shadow: 0 calc(2 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, .6); }
+.mission__meta { margin-top: calc(14 * var(--u)); display: flex; justify-content: flex-end; gap: calc(28 * var(--u)); }
+.mission__meta > div { display: flex; flex-direction: column; align-items: flex-end; }
+.mission__meta .big { font-size: calc(40 * var(--u)); }
+.mission__bar { margin: calc(18 * var(--u)) 0 0 auto; width: calc(330 * var(--u)); height: calc(5 * var(--u)); background: rgba(255, 255, 255, .16); }
+.mission__bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 1000ms linear; }
+.sw.is-late .mission__bar i { background: var(--danger); }
+.mission__foot { margin-top: calc(18 * var(--u)); display: flex; justify-content: flex-end; align-items: center; gap: calc(14 * var(--u)); font-weight: 600; color: var(--ink-muted); }
+.mission__foot .num { font-size: calc(18 * var(--u)); color: var(--ink); }
+.sw.is-left .mission__top, .sw.is-left .mission__meta, .sw.is-left .mission__foot { justify-content: flex-start; }
+.sw.is-left .mission__meta > div { align-items: flex-start; }
+.sw.is-left .mission__bar { margin-left: 0; }
+
+/* Layout: compact pills ------------------------------------------------------------------------- */
+.compact { display: flex; flex-direction: column; align-items: flex-end; gap: calc(10 * var(--u)); }
+.sw.is-left .compact { align-items: flex-start; }
+.pill { display: flex; align-items: center; gap: calc(14 * var(--u)); padding: calc(10 * var(--u)) calc(12 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u)); border-radius: calc(40 * var(--u));
+        background: rgba(var(--surface-rgb), calc(.88 * var(--opacity))); border: 1px solid var(--line); box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(0, 0, 0, .4); }
+.pill__icon { width: calc(52 * var(--u)); height: calc(52 * var(--u)); border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); flex: none; }
+.pill__icon .ic { width: calc(26 * var(--u)); height: calc(26 * var(--u)); }
+.pill__text { min-width: 0; max-width: calc(320 * var(--u)); }
+.pill__text .lbl { color: var(--accent-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill__title { font: 700 calc(24 * var(--u))/1.15 var(--font-display); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill__side { display: flex; align-items: center; gap: calc(12 * var(--u)); padding-left: calc(18 * var(--u)); border-left: 1px solid rgba(255, 255, 255, .12); }
+.pill__side .big { font-size: calc(34 * var(--u)); }
+.pill__side .hint { font: 600 calc(16 * var(--u)) var(--font-ui); display: flex; align-items: center; gap: calc(8 * var(--u)); white-space: nowrap; }
+.pill .ring { width: calc(52 * var(--u)); height: calc(52 * var(--u)); }
+.pill .ring__text .num { font-size: calc(13 * var(--u)); }
+.pill .ring__text .lbl { display: none; }
+.pill--sm { padding: calc(7 * var(--u)) calc(16 * var(--u)); gap: calc(12 * var(--u)); font-weight: 600; color: var(--ink-muted); }
+.pill--sm .num { font-size: calc(17 * var(--u)); color: var(--ink); }
+.sep { width: 1px; height: calc(18 * var(--u)); background: rgba(255, 255, 255, .14); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sw, .payout, .ring .arc, .mission__bar i { transition: none; }
+}
